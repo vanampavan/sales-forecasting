@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Generated data / model artifacts (kept out of git; regenerate with the scripts)
+# Comment these out if you want to commit your trained model + data for reproducibility
+# data/retail_sales.csv
+# models/*.pt
+# models/*.pkl
+# outputs/*.png
+# outputs/*.csv
