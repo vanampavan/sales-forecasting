@@ -1,4 +1,4 @@
-🚀 **Built a Retail Sales Forecasting System using LSTM & PyTorch!**
+# Retail Sales Forecasting with LSTM and PyTorch
 
 I recently built a **time-series forecasting project** to predict daily retail sales using a **Long Short-Term Memory (LSTM) neural network** in PyTorch.
 
@@ -16,7 +16,9 @@ This project was an opportunity to move beyond classical machine learning models
 * Holt-Winters Exponential Smoothing
   • Performs **14-day future forecasting** using recursive prediction
 
-### 📊 Model Performance
+### Model Performance
+
+> **Evaluation scope:** The dataset is synthetically generated. The metrics below describe this experiment only; they are not evidence of performance on real retail data.
 
 | Model        |      RMSE |       MAE |      MAPE |
 | ------------ | --------: | --------: | --------: |
