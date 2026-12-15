@@ -67,8 +67,18 @@ def train_and_forecast(data, horizon):
     future_rows = []
     for _ in range(horizon):
         next_date = history.index[-1] + timedelta(days=1)
-        extended = pd.concat([history, pd.Series([np.nan], index=[next_date])])
-        row = make_features(extended).iloc[[-1]].drop(columns="sales")
+        values = history.to_numpy()
+        row = {f"lag_{lag}": float(values[-lag]) for lag in (1, 2, 3, 7, 14, 21, 28)}
+        row.update({
+            "rolling_7": float(np.mean(values[-7:])),
+            "rolling_14": float(np.mean(values[-14:])),
+            "rolling_28": float(np.mean(values[-28:])),
+            "day_of_week": next_date.dayofweek,
+            "day_of_year": next_date.dayofyear,
+            "month": next_date.month,
+            "is_weekend": int(next_date.dayofweek >= 5),
+        })
+        row = pd.DataFrame([row])
         prediction = max(0.0, float(model.predict(row)[0]))
         history.loc[next_date] = prediction
         future_rows.append({"date": next_date.strftime("%Y-%m-%d"), "sales": round(prediction, 2)})
